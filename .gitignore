@@ -1,0 +1,12 @@
+# Byte-compiled / DLL files 
+__pycahe__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets 
+.env
+

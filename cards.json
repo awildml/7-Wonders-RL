@@ -1,0 +1,180 @@
+{
+    "age I":{ 
+        "3_players":{
+            "brown":[
+                {
+                    "name": "Lumber Yard",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "wood": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Ore Vein",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "ore": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Stone Pit",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "stone": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Clay Pool",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "clay": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                                {
+                    "name": "Timber Yard",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose",
+                            "resources": {
+                                "wood": 1,
+                                "stone": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Clay Pit",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose",
+                            "resources": {
+                                "ore": 1,
+                                "clay": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "grey": [
+                {
+                    "name": "Glassworks",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "glass": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Press",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "papyrus": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Loom",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "cloth": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }  
+            
+            ],
+            "blue": [
+                {
+                    "name": "Altar",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "points": 3
+                    }
+                }, 
+                {
+                    "name": "Theater",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "points": 3
+                    },
+                    "chains_to": ["Pantheon"]
+                }  
+            ]           
+        }
+    }
+}
