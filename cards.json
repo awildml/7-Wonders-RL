@@ -161,7 +161,8 @@
                     },
                     "effects":{
                         "points": 3
-                    }
+                    },
+                    "chains_to": ["Pantheon"]
                 }, 
                 {
                     "name": "Theater",
@@ -172,9 +173,103 @@
                     "effects":{
                         "points": 3
                     },
-                    "chains_to": ["Pantheon"]
-                }  
-            ]           
+                    "chains_to": ["Gardens"]
+                },
+                {
+                    "name": "Baths",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "points": 3
+                    },
+                    "chains_to": ["Aqueduct"]
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "West Trading Post",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects": {
+                        "special": "L_discount_common"
+                    },
+                    "chains_to": ["Forum"]
+                },
+                {
+                    "name": "East Trading Post",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects": {
+                        "special": "R_discount_common"
+                    },
+                    "chains_to": ["Forum"]
+                },
+                {
+                    "name": "Marketplace",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects": {
+                        "special": "LR_discount_rare"
+                    },
+                    "chains_to": ["Caravansery"]
+                }
+            ],
+            "red": [
+                {
+                    "name": "Guard Tower",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"clay": 1}
+                    },
+                    "effects": {
+                        "symbol": {"shield": 1}
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Barracks",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"ore": 1}
+                    },
+                    "effects": {
+                        "symbol": {"shield": 1}
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Stockade",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"wood": 1}
+                    },
+                    "effects": {
+                        "symbol": {"shield": 1}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Scriptorium",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"papyrus": 1}
+                    },
+                    "effects": {
+                        "symbol": {"script": 1}
+                    },
+                    "chains_to": []
+                }
+            ]  
         }
     }
 }
