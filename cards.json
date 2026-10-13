@@ -66,7 +66,7 @@
                     },
                     "chains_to": []
                 },
-                                {
+                {
                     "name": "Timber Yard",
                     "cost": {
                         "coins": 1,
@@ -150,7 +150,6 @@
                     },
                     "chains_to": []
                 }  
-            
             ],
             "blue": [
                 {
@@ -292,10 +291,421 @@
                     "chains_to": ["Archery Range", "Laboratory"]
                 }
             ]  
+        },
+        "4_players": {
+            "brown": [
+                {
+                    "name": "Lumber Yard",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "wood": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Ore Vein",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "ore": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Excavation",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_public",
+                            "resources": {
+                                "stone": 1,
+                                "clay": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "blue": [
+                {
+                    "name": "Well",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "points": 3
+                    },
+                    "chains_to": ["Statue"]
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Tavern",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "coins": 3
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Guard Tower",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"clay": 1}
+                    },
+                    "effects": {
+                        "symbol": {"shield": 1}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Scriptorium",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"papyrus": 1}
+                    },
+                    "effects": {
+                        "symbol": {"script": 1}
+                    },
+                    "chains_to": ["Courthouse", "Library"]
+                }
+            ]
+        },
+        "5_players": { 
+            "brown": [
+                {
+                    "name": "Stone Pit",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "stone": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Clay Pool",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "clay": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Forest Cave",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_public",
+                            "resources": {
+                                "wood": 1,
+                                "ore": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "blue": [
+                {
+                    "name": "Altar",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "points": 3
+                    },
+                    "chains_to": ["Pantheon"]
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Tavern",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "coins": 3
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Barracks",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"ore": 1}
+                    },
+                    "effects": {
+                        "symbol": {"shield": 1}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Apothecary",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"cloth": 1}
+                    },
+                    "effects": {
+                        "symbol": {"mason": 1}
+                    },
+                    "chains_to": ["Dispensary", "Stables"]
+                }
+            ]
+        },
+        "6_players": {
+            "brown": [
+                {
+                    "name": "Tree Farm",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_public",
+                            "resources": {
+                                "wood": 1,
+                                "clay": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Mine",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_public",
+                            "resources": {
+                                "stone": 1,
+                                "ore": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "grey": [
+                {
+                    "name": "Glassworks",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "glass": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Press",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "papyrus": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Loom",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "cloth": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "blue": [
+                {
+                    "name": "Theater",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "points": 3
+                    },
+                    "chains_to": ["Gardens"]
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Marketplace",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects": {
+                        "special": ["LR_discount_rare"]
+                    },
+                    "chains_to": ["Caravansery"]
+                }
+            ]
+        },
+        "7_players": {
+            "blue": [
+                {
+                    "name": "Baths",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"stone": 1}
+                    },
+                    "effects":{
+                        "points": 3
+                    },
+                    "chains_to": ["Aqueduct"]
+                },
+                {
+                    "name": "Well",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "points": 3
+                    },
+                    "chains_to": ["Statue"]
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "West Trading Post",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects": {
+                        "special": ["L_discount_common"]
+                    },
+                    "chains_to": ["Forum"]
+                },
+                {
+                    "name": "East Trading Post",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects": {
+                        "special": ["R_discount_common"]
+                    },
+                    "chains_to": ["Forum"]
+                },
+                {
+                    "name": "Tavern",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "coins": 3
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Stockade",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"wood": 1}
+                    },
+                    "effects": {
+                        "symbol": {"shield": 1}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Workshop",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {"glass": 1}
+                    },
+                    "effects": {
+                        "symbol": {"gear": 1}
+                    },
+                    "chains_to": ["Archery Range", "Laboratory"]
+                }
+            ]
         }
     },
     "age II": {
-        "3_players":{
+        "3_players": {
             "brown": [
                 {
                     "name": "Sawmill",
@@ -458,7 +868,7 @@
                     "chains_to": []
                 }, 
                 {
-                    "name": "Courthouse",
+                    "name": "Aqueduct",
                     "cost": {
                         "coins": 0,
                         "resources": {
@@ -491,7 +901,7 @@
                             }
                         }
                     },
-                    "chains_to": ["lighthouse"]
+                    "chains_to": ["Lighthouse"]
                 }, 
                 {
                     "name": "Forum",
@@ -522,7 +932,7 @@
                     "effects":{
                         "special": ["LRC_1coin_brown"]
                     },
-                    "chains_to": ["lighthouse"]
+                    "chains_to": []
                 }
             ],
             "red": [
@@ -633,8 +1043,483 @@
                     "chains_to": ["Academy", "Study"]
                 }
             ]
+        },
+        "4_players": {
+            "brown": [
+                {
+                    "name": "Sawmill",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "wood": 2
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Foundry",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "ore": 2
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Quarry",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "stone": 2
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Brickyard",
+                    "cost": {
+                        "coins": 1,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "clay": 2
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Bazaar",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "special": ["LRC_2coin_grey"]
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Training Ground",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "ore": 2,
+                            "wood": 1
+                        }
+                    },
+                    "effects":{
+                        "symbol": {
+                            "shield": 2
+                        }
+                    },
+                    "chains_to": ["Circus"]
+                }
+            ],
+            "green": [
+                {
+                    "name": "Dispensary",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "glass": 1,
+                            "ore": 2
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"mason": 1}
+                    },
+                    "chains_to": ["Arena", "Lodge"]
+                }
+            ]
+        },
+        "5_players": {
+            "grey": [
+                {
+                    "name": "Glassworks",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "glass": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Press",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "papyrus": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Loom",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "fixed",
+                            "resources": {
+                                "cloth": 1
+                            }
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "blue": [
+                {
+                    "name": "Courthouse",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 3
+                        }
+                    },
+                    "effects":{
+                        "points": 5
+                    },
+                    "chains_to": []
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Caravansery",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 2
+                        }
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_private",
+                            "resources": {
+                                "wood": 1,
+                                "stone": 1,
+                                "ore": 1,
+                                "clay": 1
+                            }
+                        }
+                    },
+                    "chains_to": ["Lighthouse"]
+                }
+            ],
+            "red": [
+                {
+                    "name": "Stables",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 1,
+                            "ore": 1,
+                            "clay": 1
+                        }
+                    },
+                    "effects":{
+                        "symbol": {
+                            "shield": 2
+                        }
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Laboratory",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "papyrus": 1,
+                            "clay": 2
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"gear": 1}
+                    },
+                    "chains_to": ["Siege Workshop", "Observatory"]
+                }
+            ]
+        },
+        "6_players": {
+            "blue": [
+                {
+                    "name": "Temple",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 1,
+                            "clay": 1,
+                            "glass": 1
+                        }
+                    },
+                    "effects":{
+                        "points": 4
+                    },
+                    "chains_to": []
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Caravansery",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 2
+                        }
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_private",
+                            "resources": {
+                                "wood": 1,
+                                "stone": 1,
+                                "ore": 1,
+                                "clay": 1
+                            }
+                        }
+                    },
+                    "chains_to": ["Lighthouse"]
+                }, 
+                {
+                    "name": "Forum",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2
+                        }
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_private",
+                            "resources": {
+                                "glass": 1,
+                                "papyrus": 1,
+                                "cloth": 1
+                            }
+                        }
+                    },
+                    "chains_to": ["Haven"]
+                }, 
+                {
+                    "name": "Vineyard",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "special": ["LRC_1coin_brown"]
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Archery Range",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 2,
+                            "ore": 1
+                        }
+                    },
+                    "effects":{
+                        "symbol": {
+                            "shield": 2
+                        }
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Training Ground",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "ore": 2,
+                            "wood": 1
+                        }
+                    },
+                    "effects":{
+                        "symbol": {
+                            "shield": 2
+                        }
+                    },
+                    "chains_to": ["Circus"]
+                }
+            ],
+            "green": [
+                {
+                    "name": "Library",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "cloth": 1,
+                            "stone": 2
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"script": 1}
+                    },
+                    "chains_to": ["Senate", "University"]
+                }
+            ]
+        },
+        "7_players": {
+            "blue": [
+                {
+                    "name": "Statue",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "ore": 2,
+                            "wood": 1
+                        }
+                    },
+                    "effects":{
+                        "points": 4
+                    },
+                    "chains_to": []
+                }, 
+                {
+                    "name": "Aqueduct",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 3
+                        }
+                    },
+                    "effects":{
+                        "points": 5
+                    },
+                    "chains_to": []
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Forum",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2
+                        }
+                    },
+                    "effects":{
+                        "production": {
+                            "type": "choose_private",
+                            "resources": {
+                                "glass": 1,
+                                "papyrus": 1,
+                                "cloth": 1
+                            }
+                        }
+                    },
+                    "chains_to": ["Haven"]
+                },
+                {
+                    "name": "Bazaar",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {}
+                    },
+                    "effects":{
+                        "special": ["LRC_2coin_grey"]
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Walls",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 3
+                        }
+                    },
+                    "effects":{
+                        "symbol": {
+                            "shield": 2
+                        }
+                    },
+                    "chains_to": ["Academy"]
+                },
+                {
+                    "name": "Training Ground",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "ore": 2,
+                            "wood": 1
+                        }
+                    },
+                    "effects":{
+                        "symbol": {
+                            "shield": 2
+                        }
+                    },
+                    "chains_to": ["Circus"]
+                }
+            ],
+            "green": [
+                {
+                    "name": "School",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "papyrus": 1,
+                            "wood": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"script": 1}
+                    },
+                    "chains_to": ["Academy", "Study"]
+                }
+            ]
         }
-
     },
     "age III": {
         "3_players": {
@@ -889,7 +1774,38 @@
             
         },
         "4_players": {
+            "blue": [
+                {
+                    "name": "Gardens",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 1,
+                            "clay": 2
+                        }
+                    },
+                    "effects": {
+                        "points": 5
+                    },
+                    "chains_to": []
+                }
+            ],
             "yellow": [
+                {
+                    "name": "Haven",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "ore": 1,
+                            "wood": 1,
+                            "cloth": 1
+                        }
+                    },
+                    "effects": {
+                        "special": ["C_1coin_brown", "C_1VP_brown"]
+                    },
+                    "chains_to": []
+                },
                 {
                     "name": "Chamber of Commerce",
                     "cost": {
@@ -901,6 +1817,350 @@
                     },
                     "effects": {
                         "special": ["C_2coin_grey", "C_2VP_grey"]
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Circus",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 3,
+                            "ore": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"shields": 3}
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Castrum",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2,
+                            "wood": 1,
+                            "papyrus": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"shields": 3}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "University",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 2,
+                            "glass": 1,
+                            "papyrus": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"script": 1}
+                    },
+                    "chains_to": []
+                }
+            ]
+        },
+        "5_players": {
+            "blue": [
+                {
+                    "name": "Senate",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 2,
+                            "ore": 1,
+                            "stone": 1
+                        }
+                    },
+                    "effects": {
+                        "points": 6
+                    },
+                    "chains_to": []
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Ludus",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 1,
+                            "ore": 1
+                        }
+                    },
+                    "effects": {
+                        "special": ["C_3coin_red", "C_1VP_red"]
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Arena",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2,
+                            "ore": 1
+                        }
+                    },
+                    "effects": {
+                        "special": ["C_3coin_wonder", "C_1VP_wonder"]
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Arsenal",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 2,
+                            "ore": 1,
+                            "cloth": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"shields": 3}
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Siege Workshop",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 3,
+                            "wood": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"shields": 3}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Study",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "wood": 1,
+                            "cloth": 1,
+                            "papyrus": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"gear": 1}
+                    },
+                    "chains_to": []
+                }
+            ]
+        },
+        "6_players": {
+            "blue": [
+                {
+                    "name": "Town Hall",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 3,
+                            "glass": 1
+                        }
+                    },
+                    "effects": {
+                        "points": 6
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Pantheon",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2,
+                            "ore": 1,
+                            "glass": 1,
+                            "papyrus": 1,
+                            "cloth": 1
+                        }
+                    },
+                    "effects": {
+                        "points": 7
+                    },
+                    "chains_to": []
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Lighthouse",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 1,
+                            "glass": 1
+                        }
+                    },
+                    "effects": {
+                        "special": ["C_1coin_yellow", "C_1VP_yellow"]
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Chamber of Commerce",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2,
+                            "papyrus": 1
+                        }
+                    },
+                    "effects": {
+                        "special": ["C_2coin_grey", "C_2VP_grey"]
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Circus",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 3,
+                            "ore": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"shields": 3}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Lodge",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2,
+                            "cloth": 1,
+                            "papyrus": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"mason": 1}
+                    },
+                    "chains_to": []
+                }
+            ]
+        },
+        "7_players": {
+            "blue": [
+                {
+                    "name": "Palace",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 1,
+                            "ore": 1,
+                            "stone": 1,
+                            "wood": 1,
+                            "glass": 1,
+                            "papyrus": 1,
+                            "cloth": 1
+                        }
+                    },
+                    "effects": {
+                        "points": 8
+                    },
+                    "chains_to": []
+                }
+            ],
+            "yellow": [
+                {
+                    "name": "Ludus",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 1,
+                            "ore": 1
+                        }
+                    },
+                    "effects": {
+                        "special": ["C_3coin_red", "C_1VP_red"]
+                    },
+                    "chains_to": []
+                }
+            ],
+            "red": [
+                {
+                    "name": "Fortifications",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "ore": 3,
+                            "clay": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"shields": 3}
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Castrum",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "clay": 2,
+                            "wood": 1,
+                            "papyrus": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"shields": 3}
+                    },
+                    "chains_to": []
+                }
+            ],
+            "green": [
+                {
+                    "name": "Academy",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "stone": 3,
+                            "glass": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"mason": 1}
+                    },
+                    "chains_to": []
+                },
+                {
+                    "name": "Observatory",
+                    "cost": {
+                        "coins": 0,
+                        "resources": {
+                            "ore": 2,
+                            "cloth": 1,
+                            "glass": 1
+                        }
+                    },
+                    "effects": {
+                        "symbol": {"gear": 1}
                     },
                     "chains_to": []
                 }
@@ -1023,7 +2283,7 @@
                 }
             },
             "effects": {
-                "type": "choose",
+                "type": "choose_private",
                 "symbol": {
                     "gear": 1,
                     "mason": 1,
