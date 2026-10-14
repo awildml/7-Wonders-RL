@@ -229,7 +229,7 @@
                         "resources": {"clay": 1}
                     },
                     "effects": {
-                        "symbol": {"shield": 1}
+                        "shields": 1
                     },
                     "chains_to": []
                 },
@@ -240,7 +240,7 @@
                         "resources": {"ore": 1}
                     },
                     "effects": {
-                        "symbol": {"shield": 1}
+                        "shields": 1
                     },
                     "chains_to": []
                 },
@@ -251,7 +251,7 @@
                         "resources": {"wood": 1}
                     },
                     "effects": {
-                        "symbol": {"shield": 1}
+                        "shields": 1
                     },
                     "chains_to": []
                 }
@@ -264,7 +264,7 @@
                         "resources": {"papyrus": 1}
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": ["Courthouse", "Library"]
                 },
@@ -275,7 +275,7 @@
                         "resources": {"cloth": 1}
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": ["Dispensary", "Stables"]
                 },
@@ -286,7 +286,7 @@
                         "resources": {"glass": 1}
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": ["Archery Range", "Laboratory"]
                 }
@@ -378,7 +378,7 @@
                         "resources": {"clay": 1}
                     },
                     "effects": {
-                        "symbol": {"shield": 1}
+                        "shields": 1
                     },
                     "chains_to": []
                 }
@@ -391,7 +391,7 @@
                         "resources": {"papyrus": 1}
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": ["Courthouse", "Library"]
                 }
@@ -483,7 +483,7 @@
                         "resources": {"ore": 1}
                     },
                     "effects": {
-                        "symbol": {"shield": 1}
+                        "shields": 1
                     },
                     "chains_to": []
                 }
@@ -496,7 +496,7 @@
                         "resources": {"cloth": 1}
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": ["Dispensary", "Stables"]
                 }
@@ -684,7 +684,7 @@
                         "resources": {"wood": 1}
                     },
                     "effects": {
-                        "symbol": {"shield": 1}
+                        "shields": 1
                     },
                     "chains_to": []
                 }
@@ -697,7 +697,7 @@
                         "resources": {"glass": 1}
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": ["Archery Range", "Laboratory"]
                 }
@@ -947,8 +947,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": []
@@ -963,8 +963,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": []
@@ -978,8 +978,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": ["Academy"]
@@ -996,7 +996,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": ["Arena", "Lodge"]
                 },
@@ -1010,7 +1010,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": ["Siege Workshop", "Observatory"]
                 },
@@ -1024,7 +1024,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": ["Senate", "University"]
                 },
@@ -1038,7 +1038,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": ["Academy", "Study"]
                 }
@@ -1135,8 +1135,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": ["Circus"]
@@ -1153,7 +1153,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": ["Arena", "Lodge"]
                 }
@@ -1260,8 +1260,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": []
@@ -1278,7 +1278,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": ["Siege Workshop", "Observatory"]
                 }
@@ -1367,8 +1367,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": []
@@ -1383,8 +1383,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": ["Circus"]
@@ -1401,7 +1401,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": ["Senate", "University"]
                 }
@@ -1480,8 +1480,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": ["Academy"]
@@ -1496,8 +1496,8 @@
                         }
                     },
                     "effects":{
-                        "symbol": {
-                            "shield": 2
+                        "science": {
+                            "shields": 2
                         }
                     },
                     "chains_to": ["Circus"]
@@ -1514,7 +1514,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": ["Academy", "Study"]
                 }
@@ -1662,7 +1662,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 },
@@ -1676,7 +1676,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 },
@@ -1690,7 +1690,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 }
@@ -1707,7 +1707,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": []
                 },
@@ -1722,7 +1722,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": []
                 },
@@ -1737,7 +1737,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": []
                 },
@@ -1751,7 +1751,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": []
                 },
@@ -1766,7 +1766,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": []
                 }
@@ -1832,7 +1832,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 },
@@ -1847,7 +1847,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 }
@@ -1864,7 +1864,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"script": 1}
+                        "science": {"type": "fixed", "symbols": {"script": 1}}
                     },
                     "chains_to": []
                 }
@@ -1930,7 +1930,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 },
@@ -1944,7 +1944,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 }
@@ -1961,7 +1961,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": []
                 }
@@ -2042,7 +2042,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 }
@@ -2059,7 +2059,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": []
                 }
@@ -2114,7 +2114,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 },
@@ -2129,7 +2129,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"shields": 3}
+                        "shields": 3
                     },
                     "chains_to": []
                 }
@@ -2145,7 +2145,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"mason": 1}
+                        "science": {"type": "fixed", "symbols": {"mason": 1}}
                     },
                     "chains_to": []
                 },
@@ -2160,7 +2160,7 @@
                         }
                     },
                     "effects": {
-                        "symbol": {"gear": 1}
+                        "science": {"type": "fixed", "symbols": {"gear": 1}}
                     },
                     "chains_to": []
                 }
@@ -2284,7 +2284,7 @@
             },
             "effects": {
                 "type": "choose_private",
-                "symbol": {
+                "science": {
                     "gear": 1,
                     "mason": 1,
                     "script": 1

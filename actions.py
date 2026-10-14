@@ -12,13 +12,22 @@ def discard_card(state, player_ID, card_ID):
             return True
     return False 
 
-def collect_resources(built_cards, trade_only=False):
-    resources = {"fixed":{}, "choices":[]}
+def collect_resources(wonder, built_cards, completed_stages, trade_only=False):
+    resources = {
+        "fixed": wonder["starting_production"].copy(), 
+        "choices":[]
+    }
+    sources = [] 
     for card in built_cards: 
         if trade_only and card["colour"] not in ("brown", "grey"):
             continue
+        sources.append(card)
 
-        production = card["effects"].get("production") 
+    if not trade_only: 
+        sources.extend(wonder["stages"][:completed_stages])
+
+    for source in sources: 
+        production = source["effects"].get("production") 
         if production is None: 
             continue 
         kind = production["type"]
@@ -33,30 +42,30 @@ def collect_resources(built_cards, trade_only=False):
 
     return resources
 
-def get_RL_player_IDs(state, player_ID): 
-    if player_ID != len(state.players) - 1:
-        R_player = state.players[player_ID + 1]
-    else: 
-        R_player = state.players[0]
-    if player_ID != 0: 
-        L_player = state.players[player_ID - 1]
-    else: 
-        L_player = state.players[-1]
-    return R_player, L_player    
+def get_RL_player_IDs(state, player_ID):
+    num_players = len(state.players)
+    right_ID = (player_ID + 1) % num_players
+    left_ID = (player_ID - 1) % num_players
+    return right_ID, left_ID  
 
-def get_C_resources(state, player_ID):
+def get_player_resources(state, player_ID, trade_only=False):
     """
     Returns example: resources = {"fixed": {"wood: 1, "stone": 2}, "choices": [{"wood": 1, "stone": 1}]
     """
     player = state.players[player_ID]
-    return collect_resources(player["built"])
+    return collect_resources(
+        player["wonder"],
+        player["built"],
+        player["completed_stages"],
+        trade_only=trade_only
+    )
 
 def get_RL_resources(state, player_ID): 
-    R_player, L_player = get_RL_player_IDs(state, player_ID) 
-    R_resources = collect_resources(R_player["built"], trade_only=True)
-    L_resources = collect_resources(L_player["built"], trade_only=True)
-    
-    return R_resources, L_resources
+    R_player_ID, L_player_ID = get_RL_player_IDs(state, player_ID) 
+    return (
+        get_player_resources(state, R_player_ID, trade_only=True),
+        get_player_resources(state, L_player_ID, trade_only=True)
+    )
 
 def production_options(resources): 
     for combination in product(*resources["choices"]):
@@ -113,7 +122,7 @@ def get_construction_plans(state, player_ID, card):
     cost_resources = card["cost"]["resources"]
     if not cost_resources:
         return [{"bank": 0, "left": 0, "right": 0}]
-    C_resources = get_C_resources(state, player_ID) 
+    C_resources = get_player_resources(state, player_ID) 
     R_resources, L_resources = get_RL_resources(state, player_ID)
 
     # Calculate shortages for all combinations
@@ -157,7 +166,7 @@ def construct_card(state, player_ID, card_ID, chosen_plan):
         for built_card in built_cards: 
             if card["name"] == built_card["name"]:
                 return False
-            if card["chains_to"] == built_card["name"]:
+            if card["name"] == built_card.get("chains_to", []):
                 free_chain = True 
         if free_chain: 
             valid_plans = [{"bank": 0, "left": 0, "right": 0}]
@@ -167,16 +176,12 @@ def construct_card(state, player_ID, card_ID, chosen_plan):
         if chosen_plan not in valid_plans: 
             return False 
 
-        player["coins"] -= sum(chosen_plan.values())
-        R_player, L_player = get_RL_player_IDs
-        state.players[R_player]["coins"] += chosen_plan["right"]
-        state.players[L_player]["coins"] += chosen_plan["left"] 
-        built_card.append(hand.pop(i))
+        R_player_ID, L_player_ID = get_RL_player_IDs
 
+        player["coins"] -= sum(chosen_plan.values())
+        state.players[R_player_ID]["coins"] += chosen_plan["right"]
+        state.players[L_player_ID]["coins"] += chosen_plan["left"] 
+
+        built_card.append(hand.pop(i))
         return True 
     return False
-
-
-                
-
-        
