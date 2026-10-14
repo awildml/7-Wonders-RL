@@ -1,6 +1,9 @@
 # Byte-compiled / DLL files 
-__pycahe__/
+__pycache__/
 *.py[cod]
+
+# Pytest cache
+.pytest_cache/
 
 # Virtual environments
 .venv/
