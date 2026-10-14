@@ -1,12 +1,5 @@
-import random
-import json
-from pathlib import Path 
-import pytest
-
 from deal_cards import Deal_Cards
 
-
-# Test
 def test_decksize(): 
     players = 3
     ages = ["I", "II", "III"]
@@ -35,3 +28,4 @@ def test_hands():
         for card in hands[i]:
             print(card["id"], card["name"], card["colour"])
 
+# TODO: test Todo Tree
