@@ -1,12 +1,11 @@
-from assign_wonders import assign_wonders
-
 class GameState:
     def __init__(self, num_players, hands, assigned_wonders): 
         self.age = "I"
         self.round_number = 1
+        self.num_players = num_players
         self.discard_pile = []
         self.players = []
-        self.assigned_wonders = assign_wonders(num_players)
+        self.assigned_wonders = assigned_wonders
 
         for player in range(num_players): 
             player_status = {

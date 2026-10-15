@@ -27,5 +27,3 @@ def test_hands():
         print(f"Player {i}:")
         for card in hands[i]:
             print(card["id"], card["name"], card["colour"])
-
-# TODO: test Todo Tree

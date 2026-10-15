@@ -947,9 +947,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": []
                 }, 
@@ -963,9 +961,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": []
                 }, 
@@ -978,9 +974,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": ["Academy"]
                 }
@@ -1135,9 +1129,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": ["Circus"]
                 }
@@ -1216,11 +1208,12 @@
                     "cost": {
                         "coins": 0,
                         "resources": {
-                            "stone": 3
+                            "clay": 2,
+                            "cloth": 1
                         }
                     },
                     "effects":{
-                        "points": 5
+                        "points": 4
                     },
                     "chains_to": []
                 }
@@ -1260,9 +1253,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": []
                 }
@@ -1367,9 +1358,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": []
                 },
@@ -1383,9 +1372,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": ["Circus"]
                 }
@@ -1480,9 +1467,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": ["Academy"]
                 },
@@ -1496,9 +1481,7 @@
                         }
                     },
                     "effects":{
-                        "science": {
-                            "shields": 2
-                        }
+                        "shields": 2
                     },
                     "chains_to": ["Circus"]
                 }
@@ -2283,11 +2266,14 @@
                 }
             },
             "effects": {
-                "type": "choose_private",
                 "science": {
-                    "gear": 1,
-                    "mason": 1,
-                    "script": 1
+                    "type": "choose",
+                    "symbols": {
+                        "gear": 1,
+                        "mason": 1,
+                        "script": 1
+                    }
+
                 }
             },
             "chains_to": []

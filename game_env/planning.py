@@ -1,16 +1,5 @@
-from game_state import GameState
 from itertools import product
-
-def discard_card(state, player_ID, card_ID): 
-
-    player = state.players[player_ID]
-    hand = player["hand"]
-    for i, card in enumerate(hand): 
-        if card["id"] == card_ID:  
-            state.discard_pile.append(hand.pop(i))
-            player["coins"] += 3
-            return True
-    return False 
+from special_effects import trade_discounts
 
 def collect_resources(wonder, built_cards, completed_stages, trade_only=False):
     resources = {
@@ -69,29 +58,29 @@ def get_RL_resources(state, player_ID):
 
 def production_options(resources): 
     for combination in product(*resources["choices"]):
-        available = resources["fixed"].copy() 
+        avail = resources["fixed"].copy() 
         for resource in combination: 
-            available[resource] = available.get(resource, 0) + 1
-        yield available 
+            avail[resource] = avail.get(resource, 0) + 1
+        yield avail 
 
-def get_missing_resources(cost, available):
+def get_missing_resources(cost, avail):
     missing = {}
     for resource, required in cost.items(): 
-        shortage = required - available.get(resource, 0) 
+        shortage = required - avail.get(resource, 0) 
         if shortage > 0: 
             missing[resource] = shortage 
 
     return missing 
 
-def get_purchase_allocations(missing, R_available, L_available): 
+def get_purchase_allocations(missing, R_avail, L_avail): 
     buying_options = {}
     for resource, quantity in missing.items():
         splits = []
         for buy_right in range(quantity + 1): 
             buy_left = quantity - buy_right
             if (
-                buy_right <= R_available.get(resource, 0) 
-                and buy_left <= L_available.get(resource, 0)
+                buy_right <= R_avail.get(resource, 0) 
+                and buy_left <= L_avail.get(resource, 0)
             ): 
                 splits.append({
                     "resource": resource,
@@ -106,6 +95,18 @@ def get_purchase_allocations(missing, R_available, L_available):
 
     yield from product(*buying_options.values())
 
+def get_player_trade_prices(state, player_ID):
+    effects = []
+
+    for card in state.players[player_ID]["built"]:
+        if card["colour"] == "yellow":
+            effects.extend(card["effects"].get("special", []))
+
+    return trade_discounts(effects)
+
+
+
+# TODO: apply the effects of trade discount yellow cards when getting a construction plan
 def get_construction_plans(state, player_ID, card):
     player = state.players[player_ID]
 
@@ -118,7 +119,8 @@ def get_construction_plans(state, player_ID, card):
         return [{"bank": cost_coins, "left": 0, "right": 0}]
 
     ### -- Card that uses resources -- ###
-    plans = []
+    plans = []#
+    prices = get_player_trade_prices(state, player_ID)
     cost_resources = card["cost"]["resources"]
     if not cost_resources:
         return [{"bank": 0, "left": 0, "right": 0}]
@@ -126,8 +128,8 @@ def get_construction_plans(state, player_ID, card):
     R_resources, L_resources = get_RL_resources(state, player_ID)
 
     # Calculate shortages for all combinations
-    for available in production_options(C_resources): 
-        missing = get_missing_resources(cost_resources, available)
+    for avail in production_options(C_resources): 
+        missing = get_missing_resources(cost_resources, avail)
 
         if not missing: # Player owns required resources
             candidate = {"bank": 0, "left": 0, "right": 0}
@@ -135,14 +137,15 @@ def get_construction_plans(state, player_ID, card):
                 plans.append(candidate) 
 
         else: 
-            for R_available in production_options(R_resources):
-                for L_available in production_options(L_resources):
-                    for allocation in get_purchase_allocations(missing, R_available, L_available): 
+            for R_avail in production_options(R_resources):
+                for L_avail in production_options(L_resources):
+                    for allocation in get_purchase_allocations(missing, R_avail, L_avail): 
                     
                         L_payment, R_payment = 0, 0
-                        for split in allocation: 
-                            R_payment += split["R"] * 2
-                            L_payment += split["L"] * 2
+                        for split in allocation:
+                            resource = split["resource"] 
+                            R_payment += split["R"] * prices["R"].get(resource, 2)
+                            L_payment += split["L"] * prices["L"].get(resource, 2) 
                         if R_payment + L_payment > player["coins"]: 
                             continue 
                         candidate = {"bank": 0, "left": L_payment, "right": R_payment}
@@ -151,13 +154,11 @@ def get_construction_plans(state, player_ID, card):
             
     return plans
 
-
-def construct_card(state, player_ID, card_ID, chosen_plan):
-
+def get_card_build_plans(state, player_ID, card_ID): 
     player = state.players[player_ID]
     hand = player["hand"]
     built_cards = player["built"]
-    for i, card in enumerate(hand): 
+    for card in hand: 
         if card["id"] != card_ID: 
             continue
 
@@ -165,23 +166,56 @@ def construct_card(state, player_ID, card_ID, chosen_plan):
         # Checking duplicate cards 
         for built_card in built_cards: 
             if card["name"] == built_card["name"]:
-                return False
-            if card["name"] == built_card.get("chains_to", []):
+                return []
+            if card["name"] in built_card.get("chains_to", []):
                 free_chain = True 
         if free_chain: 
-            valid_plans = [{"bank": 0, "left": 0, "right": 0}]
-        else: 
-            valid_plans = get_construction_plans(state, player_ID, card)
+            return [{"bank": 0, "left": 0, "right": 0}]
+        return get_construction_plans(state, player_ID, card)
+    return []
 
-        if chosen_plan not in valid_plans: 
-            return False 
+def get_wonder_build_plans(state, player_ID, card_ID): 
 
-        R_player_ID, L_player_ID = get_RL_player_IDs
+    player = state.players[player_ID]
+    hand = player["hand"]
+    cur_stage = player["completed_stages"]
+    max_stages = len(player["wonder"]["stages"])
+    if cur_stage >= max_stages: 
+        return []  
+    next_stage = player["wonder"]["stages"][cur_stage]
 
-        player["coins"] -= sum(chosen_plan.values())
-        state.players[R_player_ID]["coins"] += chosen_plan["right"]
-        state.players[L_player_ID]["coins"] += chosen_plan["left"] 
+    for card in hand: 
+        if card["id"] != card_ID:
+            continue 
+        return get_construction_plans(state, player_ID, next_stage)
 
-        built_card.append(hand.pop(i))
-        return True 
-    return False
+    return []
+
+def get_legal_actions(state, player_ID): 
+    player = state.players[player_ID]
+    hand = player["hand"]
+    legal_actions = []
+    for card in hand: 
+        build_plans = get_card_build_plans(state, player_ID, card["id"]) 
+        for plan in build_plans: 
+            action = {
+                "type": "construct_card",
+                "card_id": card["id"],
+                "payment": plan
+            }
+            legal_actions.append(action)
+        wonder_plans = get_wonder_build_plans(state, player_ID, card["id"])
+        for plan in wonder_plans: 
+            action = {
+                "type": "construct_wonder",
+                "card_id": card["id"],
+                "payment": plan 
+            } 
+            legal_actions.append(action)
+        legal_actions.append({
+            "type": "discard_card",
+            "card_id": card["id"],
+            "payment": {"bank": 0, "left": 0, "right": 0}
+        })
+
+    return legal_actions 
