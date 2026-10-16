@@ -19,7 +19,7 @@ import unittest
 
 import actions
 import planning
-import special_effects
+import game_env.effects as effects
 
 
 ZERO = {"bank": 0, "left": 0, "right": 0}
@@ -273,17 +273,17 @@ class PlanningTests(unittest.TestCase):
 
     def test_no_discounts_return_empty_price_overrides(self):
         self.assertEqual(
-            special_effects.trade_discounts([]), {"L": {}, "R": {}}
+            effects.trade_discounts([]), {"L": {}, "R": {}}
         )
 
     def test_common_discount_does_not_change_other_side(self):
-        prices = special_effects.trade_discounts(["L_discount_common"])
+        prices = effects.trade_discounts(["L_discount_common"])
         self.assertEqual(prices["L"].get("wood", 2), 1)
         self.assertEqual(prices["R"].get("wood", 2), 2)
         self.assertEqual(prices["L"].get("glass", 2), 2)
 
     def test_multiple_discounts_combine(self):
-        prices = special_effects.trade_discounts(
+        prices = effects.trade_discounts(
             ["L_discount_common", "R_discount_common", "LR_discount_rare"]
         )
         self.assertEqual(len(prices["L"]), 7)
@@ -298,7 +298,7 @@ class PlanningTests(unittest.TestCase):
     def test_special_effect_identifiers_are_separate(self):
         expected = {"LR_3VP_purple", "C_3coin_wonder"}
         self.assertTrue(
-            expected.issubset(special_effects.special_effects),
+            expected.issubset(effects.special_effects),
             "Missing comma joins LR_3VP_purple and C_3coin_wonder"
         )
 

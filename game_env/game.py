@@ -3,15 +3,71 @@ from actions import (
     construct_card,
     construct_wonder
 )
+from planning import get_legal_actions
+from effects import apply_immediate_effects
+from deal_cards import Deal_Cards
 
 def apply_action(state, player_ID, action): 
     card = action["card_id"]
     if action["type"] == "discard_card": 
         discard_card(state, player_ID, card)
-    if action["type"] == "construct_card": 
-        construct_card(state, player_ID, card)
-    if action["type"] == "construct_wonder": 
-        construct_wonder(state, player_ID, card) 
+        return None 
+    elif action["type"] == "construct_card": 
+        return construct_card(state, player_ID, card, action["payment"])
+    elif action["type"] == "construct_wonder": 
+        return construct_wonder(state, player_ID, card, action["payment"]) 
 
-def collect_coices(state, player_ID, action, legal_actions):
-    pass
+def submit_action(state, player_ID, action):
+    if player_ID in state.pending_actions: 
+        return False 
+    legal_actions = get_legal_actions(state, player_ID)
+    if action not in legal_actions: 
+        return False 
+    state.pending_actions[player_ID] = action 
+    return True     
+
+def resolve_age(state): 
+    last_cards = [player["hand"] for player in state.players]
+    state.discard_pile.extend(last_cards) 
+    cur_age = state.age 
+
+    if cur_age in ("I"): 
+        next_age = ("II")
+    elif cur_age in ("II"): 
+        next_age = ("III")
+    deck = Deal_Cards(next_age, state.num_players)
+
+    for player in state.players: 
+        player["hand"] = deck(player)
+
+def resolve_round(state): 
+    pending_actions = state.pending_actions
+    for player_ID in range(state.num_players): 
+        if player_ID not in pending_actions:
+            return False 
+    new_sources = []
+    for player_ID in range(state.num_players): 
+        source = apply_action(state, player_ID, pending_actions[player_ID])
+        if source is not None: 
+            new_sources.append((player_ID, source))
+
+    for player_ID, source in new_sources: 
+        apply_immediate_effects(state, player_ID, source) 
+
+    pending_actions.clear()
+    if state.round_number == 6: 
+        resolve_age(state)
+    else: 
+        if state.age in("I", "III"): 
+            step = -1
+        else:
+            step = 1 
+        old_hands = [player["hand"] for player in state.players]
+
+        for player_ID, hand in enumerate(old_hands):
+            recipient_ID = (player_ID + step) % state.num_players
+            state.players[recipient_ID]["hand"] = hand 
+
+        state.round_numer += 1
+
+    return True

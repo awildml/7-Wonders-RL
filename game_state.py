@@ -6,6 +6,7 @@ class GameState:
         self.discard_pile = []
         self.players = []
         self.assigned_wonders = assigned_wonders
+        self.pending_actions = {}
 
         for player in range(num_players): 
             player_status = {
@@ -15,6 +16,16 @@ class GameState:
                 "buried_cards": [],
                 "coins": 3,
                 "hand": hands[player],
-                "built": []
+                "built": [],
+                "shields": 0,
+                "cards_colour": {
+                    "brown": 0,
+                    "grey": 0,
+                    "yellow": 0,
+                    "blue": 0,
+                    "green": 0,
+                    "red": 0,
+                    "purple": 0
+                }
             }
             self.players.append(player_status) 

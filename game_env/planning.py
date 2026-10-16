@@ -1,5 +1,6 @@
 from itertools import product
-from special_effects import trade_discounts
+from effects import trade_discounts
+from neighbours import get_RL_player_IDs
 
 def collect_resources(wonder, built_cards, completed_stages, trade_only=False):
     resources = {
@@ -31,11 +32,7 @@ def collect_resources(wonder, built_cards, completed_stages, trade_only=False):
 
     return resources
 
-def get_RL_player_IDs(state, player_ID):
-    num_players = len(state.players)
-    right_ID = (player_ID + 1) % num_players
-    left_ID = (player_ID - 1) % num_players
-    return right_ID, left_ID  
+
 
 def get_player_resources(state, player_ID, trade_only=False):
     """
