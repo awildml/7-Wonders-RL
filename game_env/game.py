@@ -3,11 +3,17 @@ from actions import (
     construct_card,
     construct_wonder
 )
-from planning import get_legal_actions
+from planning import (
+    get_legal_actions,
+    get_RL_player_IDs
+)
 from effects import apply_immediate_effects
 from deal_cards import Deal_Cards
 
 def apply_action(state, player_ID, action): 
+    """
+    Helper for applying the selected action 
+    """
     card = action["card_id"]
     if action["type"] == "discard_card": 
         discard_card(state, player_ID, card)
@@ -18,6 +24,10 @@ def apply_action(state, player_ID, action):
         return construct_wonder(state, player_ID, card, action["payment"]) 
 
 def submit_action(state, player_ID, action):
+    """
+    Collect actions of players into one list. 
+    """
+
     if player_ID in state.pending_actions: 
         return False 
     legal_actions = get_legal_actions(state, player_ID)
@@ -26,19 +36,59 @@ def submit_action(state, player_ID, action):
     state.pending_actions[player_ID] = action 
     return True     
 
+
+def resolve_conflicts(state): 
+    token_value = {"I": 1, "II": 3, "III": 5}
+    win_token = token_value[state.age]
+    
+    for player_ID, player in enumerate(state.players): 
+        right_ID, left_ID = get_RL_player_IDs(state, player) 
+        right_shields = state.players[right_ID]["shields"]
+        left_shields = state.players[left_ID]["shields"]
+        player_shields = player["shields"]
+
+        if right_shields > player_shields: 
+            player["defeat_tokens"] += 1
+        elif right_shields < player_shields: 
+            player["win_tokens"] += win_token
+
+        if left_shields > player_shields: 
+            player["defeat_tokens"] += 1
+        elif left_shields < player_shields:
+            player["win_tokens"] += win_token
+
+    return True 
+
+
 def resolve_age(state): 
-    last_cards = [player["hand"] for player in state.players]
-    state.discard_pile.extend(last_cards) 
-    cur_age = state.age 
+    """
+    Used for last round in an age: discard last cards, calculate war scores, 
+    draws deck for new age and assign hands
+    """
+    for player in state.players:
+        state.discard_pile.extend(player["hand"])
+        player["hand"] = []
 
-    if cur_age in ("I"): 
-        next_age = ("II")
-    elif cur_age in ("II"): 
-        next_age = ("III")
-    deck = Deal_Cards(next_age, state.num_players)
+    resolve_conflicts(state)
 
-    for player in state.players: 
-        player["hand"] = deck(player)
+    # TODO: military conflicts 
+    if state.age == "III": 
+        state.game_over = True 
+        return 
+    if state.age == "I": 
+        next_age = "II"
+    elif state.age == "II": 
+        next_age = "III"
+
+    dealer = Deal_Cards(next_age, state.num_players) 
+    dealer.shuffle_deck() 
+    hands = dealer.deal_hands() 
+
+    state.age = next_age
+    state.round_number = 1
+
+    for player_ID, player in enumerate(state.players): 
+        player["hand"] = hands[player_ID]
 
 def resolve_round(state): 
     pending_actions = state.pending_actions

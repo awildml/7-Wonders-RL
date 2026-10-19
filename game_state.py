@@ -7,6 +7,7 @@ class GameState:
         self.players = []
         self.assigned_wonders = assigned_wonders
         self.pending_actions = {}
+        self.game_over = False
 
         for player in range(num_players): 
             player_status = {
@@ -18,6 +19,8 @@ class GameState:
                 "hand": hands[player],
                 "built": [],
                 "shields": 0,
+                "defeat_tokens": 0,
+                "win_tokens": 0,
                 "cards_colour": {
                     "brown": 0,
                     "grey": 0,
