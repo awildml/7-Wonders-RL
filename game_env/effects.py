@@ -36,6 +36,10 @@ def count_cards(state, player_IDs, colours):
 
     return total 
 
+def get_special_victory_points(state, player_ID, source): 
+    player = state.players[player_ID]
+    effects = source["effects"] 
+
 def get_immediate_coin_gain(state, player_ID, source): 
     player = state.players[player_ID]
     effects = source["effects"]

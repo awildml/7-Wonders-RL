@@ -42,7 +42,7 @@ def resolve_conflicts(state):
     win_token = token_value[state.age]
     
     for player_ID, player in enumerate(state.players): 
-        right_ID, left_ID = get_RL_player_IDs(state, player) 
+        right_ID, left_ID = get_RL_player_IDs(state, player_ID) 
         right_shields = state.players[right_ID]["shields"]
         left_shields = state.players[left_ID]["shields"]
         player_shields = player["shields"]
@@ -59,7 +59,6 @@ def resolve_conflicts(state):
 
     return True 
 
-
 def resolve_age(state): 
     """
     Used for last round in an age: discard last cards, calculate war scores, 
@@ -71,7 +70,6 @@ def resolve_age(state):
 
     resolve_conflicts(state)
 
-    # TODO: military conflicts 
     if state.age == "III": 
         state.game_over = True 
         return 
@@ -118,6 +116,6 @@ def resolve_round(state):
             recipient_ID = (player_ID + step) % state.num_players
             state.players[recipient_ID]["hand"] = hand 
 
-        state.round_numer += 1
+        state.round_number += 1
 
     return True
