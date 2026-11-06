@@ -63,3 +63,14 @@ def construct_wonder(state, player_ID, card_ID, chosen_plan):
     raise ValueError(
         f"Card {card_ID} was not found in player {player_ID}'s hand"
     )
+
+def construct_from_discard(state, player_ID, card_ID): 
+    player = state.players[player_ID]
+    discard_pile = state.discard_pile
+    for i, card in enumerate(discard_pile): 
+        if card["id"] != card_ID: 
+            continue 
+        constructed_card = discard_pile.pop(i) 
+        player["built"].append(constructed_card)
+        player["cards_colour"][constructed_card["colour"]] += 1
+    return constructed_card

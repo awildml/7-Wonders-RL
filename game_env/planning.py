@@ -1,5 +1,5 @@
 from itertools import product
-from effects import trade_discounts
+from effects import trade_discounts, get_completed_wonder_effects
 from neighbours import get_RL_player_IDs
 
 def collect_resources(wonder, built_cards, completed_stages, trade_only=False):
@@ -101,7 +101,19 @@ def get_player_trade_prices(state, player_ID):
 
     return trade_discounts(effects)
 
+def get_discard_build_actions(state, player_ID): 
+    player = state.players[player_ID] 
+    built_names = {card["name"] for card in player["built"]}
 
+    return [
+        {
+            "type": "construct_from_discard",
+            "card_id": card["id"], 
+            "payment": {"bank": 0, "left": 0, "right": 0}
+        }
+        for card in state.discard_pile
+        if card["name"] not in built_names 
+    ]
 
 # TODO: apply the effects of trade discount yellow cards when getting a construction plan
 def get_construction_plans(state, player_ID, card):
@@ -160,14 +172,31 @@ def get_card_build_plans(state, player_ID, card_ID):
             continue
 
         free_chain = False
+        has_built_colour = False 
         # Checking duplicate cards 
         for built_card in built_cards: 
             if card["name"] == built_card["name"]:
                 return []
             if card["name"] in built_card.get("chains_to", []):
                 free_chain = True 
-        if free_chain: 
+            if card["colour"] == built_card["colour"]: 
+                has_built_colour = True 
+
+        tags = get_completed_wonder_effects(player) 
+
+        first_colour_free = (
+            "first_colour_card_free" in tags and not has_built_colour
+        )
+        first_round_free = (
+            "first_age_card_free" in tags and state.round_number == 1
+        )
+        last_round_free = (
+            "last_age_card_free" in tags and state.round_number == 6 
+        )
+        
+        if free_chain or first_colour_free or first_round_free or last_round_free: 
             return [{"bank": 0, "left": 0, "right": 0}]
+        
         return get_construction_plans(state, player_ID, card)
     return []
 

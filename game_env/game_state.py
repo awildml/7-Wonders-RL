@@ -8,6 +8,7 @@ class GameState:
         self.assigned_wonders = assigned_wonders
         self.pending_actions = {}
         self.game_over = False
+        self.pending_wonder_choice = None 
 
         for player in range(num_players): 
             player_status = {

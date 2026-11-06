@@ -10,6 +10,7 @@ from deal_cards import Deal_Cards
 from game_state import GameState
 from planning import get_legal_actions
 from game import submit_action, resolve_round 
+from scoring import score 
 
 def create_test_state(): 
     path = Path(__file__).with_name("wonders.json") 
@@ -84,6 +85,15 @@ def run_test_game():
     assert all(not player["hand"] for player in state.players)
 
     print("\nGame finished successfully.")
+
+    if state.game_over: 
+        for player in state.players: 
+            scores, score_total = score(state, player["id"])
+            print(
+                f" Player {player["id"]}: {score_total} VP\n"
+                f"Breakdown: {scores}"
+            )
+
 
 if __name__ == "__main__": 
     run_test_game() 

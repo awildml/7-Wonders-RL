@@ -1,4 +1,5 @@
 from neighbours import get_RL_player_IDs
+
 special_effects = {
     "L_discount_common",
     "R_discount_common",
@@ -25,6 +26,23 @@ special_effects = {
     "LRC_1VP_wonders",
     "LR_1VP_3coins"
 }
+
+wonder_effects = {
+    "last_card_construct",
+    "discard_pile_construct",
+    "first_colour_card_free",
+    "first_age_card_free",
+    "last_age_card_free",
+}
+
+def get_completed_wonder_effects(player): 
+    tags = set() 
+    completed = player["completed_stages"] 
+
+    for stage in player["wonder"]["stages"][:completed]: 
+        tags.update(stage["effects"].get("special", []))
+
+    return tags
 
 def count_cards(state, player_IDs, colours): 
     total = 0

@@ -1,7 +1,8 @@
 from actions import (
     discard_card,
     construct_card,
-    construct_wonder
+    construct_wonder,
+    construct_from_discard
 )
 from planning import (
     get_legal_actions,
@@ -22,6 +23,8 @@ def apply_action(state, player_ID, action):
         return construct_card(state, player_ID, card, action["payment"])
     elif action["type"] == "construct_wonder": 
         return construct_wonder(state, player_ID, card, action["payment"]) 
+    elif action["type"] == "construct_from_discard": 
+        return construct_from_discard(state, player_ID, card)
 
 def submit_action(state, player_ID, action):
     """
@@ -98,11 +101,14 @@ def resolve_round(state):
         source = apply_action(state, player_ID, pending_actions[player_ID])
         if source is not None: 
             new_sources.append((player_ID, source))
+        if "discard_pile_construct" in source["effects"]["special"]: 
+            discard_player_ID = player_ID 
 
     for player_ID, source in new_sources: 
         apply_immediate_effects(state, player_ID, source) 
 
     pending_actions.clear()
+
     if state.round_number == 6: 
         resolve_age(state)
     else: 
