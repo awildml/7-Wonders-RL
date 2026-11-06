@@ -1628,7 +1628,7 @@
                         }
                     },
                     "effects": {
-                        "special": ["C_3coin_wonder", "C_1VP_wonder"]
+                        "special": ["C_3coin_wonder", "C_1VP_wonders"]
                     },
                     "chains_to": []
                 }
@@ -1896,7 +1896,7 @@
                         }
                     },
                     "effects": {
-                        "special": ["C_3coin_wonder", "C_1VP_wonder"]
+                        "special": ["C_3coin_wonder", "C_1VP_wonders"]
                     },
                     "chains_to": []
                 }

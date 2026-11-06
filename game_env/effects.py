@@ -20,7 +20,7 @@ special_effects = {
     "C_1VP_purple",
     "LR_3VP_purple",
     "C_3coin_wonder", 
-    "C_1VP_wonder",     
+    "C_1VP_wonders",     
     "C_7VP_wonders_complete",
     "LRC_1VP_wonders",
     "LR_1VP_3coins"
@@ -39,6 +39,51 @@ def count_cards(state, player_IDs, colours):
 def get_special_victory_points(state, player_ID, source): 
     player = state.players[player_ID]
     effects = source["effects"] 
+    points = 0 
+
+    right_ID, left_ID = get_RL_player_IDs(state, player_ID) 
+
+    for effect in effects.get("special", []): 
+        if effect == "LR_1VP_brown": 
+            points += count_cards(state, [right_ID, left_ID], ["brown"]) 
+        elif effect == "LR_2VP_grey": 
+            points += 2 * count_cards(state, [right_ID, left_ID], ["grey"]) 
+        elif effect == "LR_1VP_red": 
+            points += count_cards(state, [right_ID, left_ID], ["red"])  
+        elif effect == "LR_1VP_yellow": 
+            points += count_cards(state, [right_ID, left_ID], ["yellow"])          
+        elif effect == "LR_1VP_blue": 
+            points += count_cards(state, [right_ID, left_ID], ["blue"])  
+        elif effect == "LR_1VP_green": 
+            points += count_cards(state, [right_ID, left_ID], ["green"])  
+        elif effect == "LR_3VP_purple": 
+            points += 3 * count_cards(state, [right_ID, left_ID], ["purple"])
+        
+        elif effect == "C_1VP_brown": 
+            points += player["cards_colour"]["brown"] 
+        elif effect == "C_2VP_grey": 
+            points += 2 * player["cards_colour"]["grey"]
+        elif effect == "C_1VP_grey": 
+            points += player["cards_colour"]["grey"]
+        elif effect == "C_1VP_red":
+            points += player["cards_colour"]["red"]
+        elif effect == "C_1VP_yellow": 
+            points += player["cards_colour"]["yellow"]         
+        elif effect == "C_1VP_purple": 
+            points += player["cards_colour"]["purple"] 
+
+        elif effect == "C_1VP_wonders": 
+            points += player["completed_stages"] 
+        elif effect == "LRC_1VP_wonders": 
+            points += player["completed_stages"] + state.players[right_ID]["completed_stages"] + state.players[left_ID]["completed_stages"] 
+        elif effect == "C_7VP_wonders_complete": 
+            if len(player["wonder"]["stages"]) == player["completed_stages"]: 
+                points += 7 
+        elif effect == "LR_1VP_3coins": 
+            points += (state.players[left_ID]["coins"] + state.players[right_ID]["coins"]) // 3
+            
+        
+    return points 
 
 def get_immediate_coin_gain(state, player_ID, source): 
     player = state.players[player_ID]
