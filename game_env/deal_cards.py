@@ -1,58 +1,56 @@
 import random
-import json
-from pathlib import Path 
-
+from copy import deepcopy
+from .data import load_cards 
+                
 class Deal_Cards: 
-    def __init__(self, age, players): 
+    def __init__(self, age, players, *, rng=None, definitions=None): 
         self.age = age 
-        self.players = players
-
-        path = Path(__file__).with_name("cards.json") 
-        with path.open(encoding="utf-8") as file: 
-            self.definitions = json.load(file) 
-
+        self.players = players 
+        self.rng = rng if rng is not None else random.Random() 
+        self.definitions = definitions if definitions is not None else load_cards() 
         self.load_age_deck() 
-    
+
+    def _instance(self, card, colour, identifier): 
+        result = deepcopy(card) 
+        result["id"] = identifier 
+        result["definition_id"] = f"{self.age}:{card['name']}"
+        result["colour"] = colour 
+
+        return result 
+
     def load_age_deck(self): 
         deck = []
-        for player_count in range(3, self.players+1): 
-            group = self.definitions[
-                f"age {self.age}"][f"{player_count}_players"
-            ]
+
+        for minimum in range(3, self.players+1): 
+            group = self.definitions[f"age {self.age}"][f"{minimum}_players"]
 
             for colour, cards in group.items(): 
-                for number, card in enumerate(cards, start=1):
-                    deck_card = card.copy() 
-                    deck_card["colour"] = colour
-                    deck_card["id"] = f"age{self.age}_{player_count}_{colour}_{number}"
-                    deck.append(deck_card) 
+                for number, card in enumerate(cards, 1):
+                    deck.append(
+                        self._instance(
+                            card, colour, f"age{self.age}_{minimum}_{colour}_{number}"
+                        )
+                    )
 
         if self.age == "III": 
-            selected_guilds = random.sample(
-                self.definitions["purple"],
-                k = self.players +2
-            )
+            guild_pool = [(i, card) for i, card in enumerate(self.definitions["purple"], 1)]
 
-            for number, card in enumerate(selected_guilds, start=1):
-                deck_card = card.copy()
-                deck_card["colour"] = "purple" 
-                deck_card["id"] = f"age{self.age}_purple_{number}"
-                deck.append(deck_card)
+            for number, card in self.rng.sample(guild_pool, self.players+2): 
+                deck.append(self._instance(card, "purple", f"ageIII_purple_{number}"))
 
         self.deck = deck
-        return self.deck
+        return deck 
 
-    def shuffle_deck(self):
-        random.shuffle(self.deck) 
-        return self.deck
+    def shuffle_deck(self): 
+        self.rng.shuffle(self.deck) 
+        return self.deck 
 
     def deal_hands(self): 
         hands = [[] for _ in range(self.players)]
+
         for _ in range(7): 
-            for i in range(self.players):
-                hands[i].append(self.deck.pop())
-        self.hands = hands
-        return self.hands 
-                
+            for hand in hands: 
+                hand.append(self.deck.pop())
 
-
+        self.hands = hands 
+        return hands 

@@ -1,11 +1,14 @@
 '''
 Scoring logic 
 '''
-from effects import get_special_victory_points
+
 from itertools import product 
 
+from .constants import SCIENCE_SYMBOLS
+from .effects import get_special_victory_points
+
 def green_VP_calculator(science_effects): 
-    symbols = {"gear": 0, "mason": 0, "script": 0}
+    symbols = dict.fromkeys(SCIENCE_SYMBOLS, 0) 
     choices = [] 
 
     for effect in science_effects: 
@@ -14,9 +17,9 @@ def green_VP_calculator(science_effects):
                 symbols[symbol] += amount 
 
         elif effect["type"] == "choose": 
-            choices.append(list(effect["symbols"].items())) 
+            choices.append(tuple(effect["symbols"].items())) 
 
-    best_score = 0 
+    best = 0
 
     for combination in product(*choices): 
         candidate = symbols.copy() 
@@ -24,52 +27,32 @@ def green_VP_calculator(science_effects):
         for symbol, amount in combination: 
             candidate[symbol] += amount 
 
-        individual_score = 0 
-        for amount in candidate.values(): 
-            individual_score += amount ** 2 
-        set_score = min(candidate.values()) * 7 
+        points = sum(amount ** 2 for amount in candidate.values()) + 7 * min(candidate.values()) 
+        best = max(best, points) 
 
-        score = individual_score + set_score
-        best_score = max(score, best_score)
-
-    return best_score 
+    return best 
 
 
 def score(state, player_ID): 
     player = state.players[player_ID] 
 
-    score = {"red": 0, "coin": 0, "wonder": 0, "blue": 0, "yellow": 0, "purple": 0, "green": 0}
+    breakdown = dict.fromkeys(("red", "coin", "wonder", "blue", "yellow", "purple", "green"), 0) 
+    breakdown["red"] = player["win_tokens"] - player["defeat_tokens"]
+    breakdown["coin"] = player["coins"] // 3
 
-    score["red"] = player["win_tokens"] - player["defeat_tokens"]
-    score["coin"] = player["coins"] // 3
+    science = [] 
 
-    science_effects = [] 
-    # Wonder VP calculation 
-    completed = player["completed_stages"]
-    for stage in player["wonder"]["stages"][:completed]: 
-        effects = stage["effects"] 
-        score["wonder"] += stage["effects"].get("points", 0) 
+    sources = [("wonder", stage) for stage in player["wonder"]["stages"][:player["completed_stages"]]]
+    sources += [(card["colour"], card) for card in player["built"]]
+
+    for category, source in sources: 
+        effects = source["effects"] 
+        points = effects.get("points", 0) + get_special_victory_points(state, player_ID, source)
+
+        if points: 
+            breakdown.setdefault(category, 0) 
+            breakdown[category] += points 
         if "science" in effects: 
-            science_effects.append(effects["science"]) 
-
-    # Cards collection 
-    for card in player["built"]: 
-        colour = card["colour"] 
-        effects = card["effects"]
-
-        # Blue cards VP calculation 
-        if colour in score: 
-            score[colour] += effects.get("points", 0) 
-
-        # Assemble green cards 
-        if "science" in effects: 
-            science_effects.append(effects["science"])
-
-        if colour in ("yellow", "purple"): 
-            score[colour] += get_special_victory_points(state, player_ID, card)
-
-    # Science score calculation 
-    score["green"] += green_VP_calculator(science_effects) 
-
-    score_total = sum(score.values())
-    return score, score_total 
+            science.append(effects["science"]) 
+    breakdown["green"] += green_VP_calculator(science) 
+    return breakdown, sum(breakdown.values())

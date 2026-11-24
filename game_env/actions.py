@@ -1,76 +1,53 @@
-from planning import(
-    get_RL_player_IDs
-)
+"""Mechanics for already validated actions."""
+
+from .neighbours import get_RL_player_IDs
+
+def _find_index(cards, card_ID): 
+    for index, card in enumerate(cards): 
+        if card["id"] == card_ID: 
+            return index 
+
+def add_built_card(player, card): 
+    player["built"].append(card)
+    player["cards_colour"][card["colour"]] += 1
+
+    return card 
+
+def _pay(state, player_ID, plan): 
+    right, left = get_RL_player_IDs(state, player_ID) 
+    state.players[player_ID]["coins"] -= sum(plan.values()) 
+    state.players[right]["coins"] += plan["right"]
+    state.players[left]["coins"] += plan["left"] 
 
 def discard_card(state, player_ID, card_ID): 
-
     player = state.players[player_ID]
-    hand = player["hand"]
-    for i, card in enumerate(hand): 
-        if card["id"] == card_ID:  
-            state.discard_pile.append(hand.pop(i))
-            player["coins"] += 3
-            return True
-    return False 
+    index = _find_index(player["hand"], card_ID) 
 
-def construct_card(state, player_ID, card_ID, chosen_plan):
+    state.discard_pile.append(player["hand"].pop(index))
+    player["coins"] += 3
 
+    return True 
+
+def construct_card(state, player_ID, card_ID, chosen_plan): 
     player = state.players[player_ID]
-    hand = player["hand"]
+    index = _find_index(player["hand"], card_ID) 
 
-    for i, card in enumerate(hand):
-        if card["id"] != card_ID:
-            continue
+    _pay(state, player_ID, chosen_plan)
 
-        R_player_ID, L_player_ID = get_RL_player_IDs(
-            state, player_ID
-        )
-
-        player["coins"] -= sum(chosen_plan.values())
-        state.players[R_player_ID]["coins"] += chosen_plan["right"]
-        state.players[L_player_ID]["coins"] += chosen_plan["left"]
-
-        constructed_card = hand.pop(i) 
-        player["built"].append(constructed_card)
-        player["cards_colour"][constructed_card["colour"]] += 1
-        return constructed_card
-
-    raise ValueError(
-        f"Card {card_ID} was not found in player {player_ID}'s hand"
-    )
+    return add_built_card(player, player["hand"].pop(index))
 
 def construct_wonder(state, player_ID, card_ID, chosen_plan): 
-
     player = state.players[player_ID]
-    hand = player["hand"]
-    wonder = player["wonder"]
+    index = _find_index(player["hand"], card_ID) 
 
-    for i, card in enumerate(hand): 
-        if card["id"] != card_ID:
-            continue 
+    stage = player["wonder"]["stages"][player["completed_stages"]]
+    _pay(state, player_ID, chosen_plan)
+    player["buried_cards"].append(player["hand"].pop(index)) 
+    player["completed_stages"] += 1
 
-        R_player_ID, L_player_ID = get_RL_player_IDs(state, player_ID)
-
-        player["coins"] -= sum(chosen_plan.values())
-        state.players[R_player_ID]["coins"] += chosen_plan["right"]
-        state.players[L_player_ID]["coins"] += chosen_plan["left"] 
-
-        completed_stage = wonder["stages"][player["completed_stages"]]
-        player["buried_cards"].append(hand.pop(i))
-        player["completed_stages"] += 1
-        return completed_stage
-    
-    raise ValueError(
-        f"Card {card_ID} was not found in player {player_ID}'s hand"
-    )
+    return stage 
 
 def construct_from_discard(state, player_ID, card_ID): 
-    player = state.players[player_ID]
-    discard_pile = state.discard_pile
-    for i, card in enumerate(discard_pile): 
-        if card["id"] != card_ID: 
-            continue 
-        constructed_card = discard_pile.pop(i) 
-        player["built"].append(constructed_card)
-        player["cards_colour"][constructed_card["colour"]] += 1
-    return constructed_card
+    index = _find_index(state.discard_pile, card_ID) 
+
+    return add_built_card(state.players[player_ID], state.discard_pile.pop(index))

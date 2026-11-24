@@ -1,17 +1,14 @@
-import json
-from pathlib import Path
-import random
+from copy import deepcopy 
+import random 
 
-def assign_wonders(players):
-    path = Path(__file__).with_name("wonders.json")
-    with path.open(encoding="utf-8") as file: 
-        wonders = json.load(file) 
+from .data import load_wonders
 
-    selected_names = random.sample(list(wonders), k=players)
-    assigned_wonders = []
+def assign_wonders(players, *, rng=None, definitions=None, selection=None):
+    rng = rng if rng is not None else random.Random() 
+    definitions = definitions if definitions is not None else load_wonders() 
 
-    for name in selected_names: 
-        side = random.choice(("A", "B"))
-        assigned_wonders.append(wonders[name][side])
+    if selection is None: 
+        names = rng.sample(list(definitions), players) 
+        selection = [(name, rng.choice(("A", "B"))) for name in names]
 
-    return assigned_wonders
+    return [deepcopy(definitions[name][side]) for name, side in selection]
