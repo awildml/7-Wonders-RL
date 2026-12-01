@@ -182,9 +182,15 @@ def resolve_conflicts(state):
         for neighbour in get_RL_player_IDs(state, player_ID): 
             other = state.players[neighbour]["shields"]
             if player["shields"] > other: 
-                player["win_tokens"] += victory
+                value = victory
+                player["win_tokens"] += value
             elif player["shields"] < other: 
+                value = -1
                 player["defeat_tokens"] += 1
+            else:
+                continue
+
+            player["military_tokens"][state.age].append(value)
     state._resolved_conflict_ages.add(state.age) 
     return True 
 

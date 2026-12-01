@@ -38,6 +38,11 @@ class GameState:
                 "shields": 0,
                 "defeat_tokens": 0,
                 "win_tokens": 0,
+                "military_tokens": {
+                    "I": [],
+                    "II": [],
+                    "III": [],
+                },
                 "cards_colour": dict.fromkeys(COLOURS, 0),
             })
         self.assigned_wonders = [player["wonder"] for player in self.players]

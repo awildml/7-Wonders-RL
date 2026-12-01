@@ -1,12 +1,14 @@
 """Play and print a three-player game using uniformly random legal actions.
 
-    python -m game_env.play_random_game --wonders Alexandria:A Ephesos:A Gizah:A --seed 42
+py -m scripts.play_random_game --wonders Halikarnassos:B Babylon:B Olympia:B --seed 0
 
 Requires the controller and dependency corrections from the code review.
 """
 
 import argparse
 import random
+import json 
+from pathlib import Path 
 
 from game_env.constants import DISCARD_BUILD, LAST_CARD, NORMAL
 from game_env.data import load_wonders
@@ -20,6 +22,7 @@ from game_env.game import (
 from game_env.neighbours import get_RL_player_IDs
 from game_env.planning import get_legal_actions
 from game_env.scoring import score
+from game_env.recording import capture_snapshot
 
 
 DEFAULT_WONDERS = ("Alexandria:A", "Ephesos:A", "Gizah:A")
@@ -38,29 +41,36 @@ def describe_action(state, player_ID, action):
     kind = action["type"]
     source = state.discard_pile if kind == "construct_from_discard" else player["hand"]
     card = next(card for card in source if card["id"] == action["card_id"])
-    label = f"{card['name']} ({card['colour']}, {card['id']})"
+    label = card["name"]
 
     if kind == "discard_card":
-        return f"DISCARD {label}; gain 3 coins"
+        return f"DISCARD {label}\nGain: 3 coins"
     if kind == "construct_from_discard":
-        return f"BUILD FROM DISCARD {label}; free"
+        return f"BUILD {label}\nCost: free"
 
     if kind == "construct_card":
         description = f"BUILD {label}"
     elif kind == "construct_wonder":
-        stage = player["completed_stages"] + 1
-        description = f"BUILD WONDER {player['wonder']['name']} stage {stage}; bury {label}"
+        description = f"WONDER using {label}"
     else:
         raise ValueError(f"Unknown action type: {kind}")
 
     right, left = get_RL_player_IDs(state, player_ID)
     payment = action["payment"]
     if not sum(payment.values()):
-        return f"{description}; free"
-    return (
-        f"{description}; pay bank={payment['bank']}, "
-        f"left/P{left}={payment['left']}, right/P{right}={payment['right']}"
-    )
+        return f"{description}\nCost: free"
+
+    parts = []
+
+    if payment["bank"]: 
+        parts.append(f"bank({payment['bank']})")
+    if payment["left"]: 
+        parts.append(f"L/P{left}({payment['left']})")
+    if payment["right"]:
+        parts.append(f"R/P{right}({payment['right']})")
+
+    cost =", ".join(parts) if parts else "free"
+    return f"{description}\nCost: {cost}"
 
 
 def print_player_status(state):
@@ -76,6 +86,10 @@ def print_player_status(state):
 
 def run_game(wonder_selection, seed=42):
     state = create_game(3, seed=seed, wonder_selection=wonder_selection)
+
+    history = [
+        capture_snapshot(state, "Initial position")
+    ]
     # Keep policy sampling separate from the engine's shuffle/dealing generator.
     agent_rng = random.Random(seed)
     normal_rounds = 0
@@ -92,7 +106,9 @@ def run_game(wonder_selection, seed=42):
         age, round_number = state.age, state.round_number
         print(f"\nAge {age}, round {round_number}")
 
-        # All three players submit before any normal action is resolved.
+        round_actions = [] 
+
+        # Player action loop 
         for player_ID in range(3):
             action = choose_random_action(get_legal_actions(state, player_ID), agent_rng)
             description = describe_action(state, player_ID, action)
@@ -100,11 +116,23 @@ def run_game(wonder_selection, seed=42):
                 raise RuntimeError(f"Player {player_ID}'s normal action was rejected: {action}")
             print(f"  Player {player_ID} selected: {description}")
 
+            # Record for history 
+            round_actions.append({
+                "player_id": player_ID, 
+                "action": action, 
+                "description": description
+            })
+
         if not resolve_round(state):
             raise RuntimeError("The controller rejected a fully submitted round.")
         normal_rounds += 1
 
-        # One round can pause for several consecutive Wonder decisions.
+        history.append(capture_snapshot(
+            state, f"Previous: Age {age}, round {round_number}: normal actions", 
+            round_actions 
+        ))
+
+        # Special wonder choices 
         while state.pending_wonder_choice is not None:
             if extra_choices >= 100:
                 raise RuntimeError("Extra Wonder decisions are not finishing.")
@@ -124,6 +152,18 @@ def run_game(wonder_selection, seed=42):
             extra_choices += 1
             print(f"  EXTRA - Player {player_ID} ({reason}): {description}")
 
+            history.append(
+                capture_snapshot(
+                    state,
+                    f"Previous: Age {age}, round {round_number}: {reason}",
+                    [{
+                        "player_id": player_ID,
+                        "action": action,
+                        "description": description,
+                    }],
+                )
+            )
+
         if state.age != age or state.game_over:
             print(f"  Age {age} finished; military conflicts resolved.")
         print_player_status(state)
@@ -137,6 +177,25 @@ def run_game(wonder_selection, seed=42):
         breakdown, total = score(state, player_ID)
         print(f"  Player {player_ID} ({player['wonder']['name']}): {total} VP")
         print(f"    Breakdown: {breakdown}")
+    replay = {
+        "schema_version": 1, 
+        "seed": seed, 
+        "wonder_selection": wonder_selection, 
+        "frames": history, 
+    }
+
+    path = Path("replays") / "last_game.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with path.open("w", encoding="utf-8") as file: 
+        json.dump(
+            replay, 
+            file, 
+            indent=2, 
+            ensure_ascii=False,
+        )
+
+    print(f"Replay saved to {path}")
     return state
 
 
