@@ -56,3 +56,21 @@ def score(state, player_ID):
             science.append(effects["science"]) 
     breakdown["green"] += green_VP_calculator(science) 
     return breakdown, sum(breakdown.values())
+
+def get_winners(state): 
+    if not state.game_over:
+        raise ValueError("Cannot determine winner, game has not finished") 
+
+    rankings = [] 
+
+    for player_id, player in enumerate(state.players): 
+        _, total = score(state, player_id) 
+        rankings.append((total, player["coins"])) 
+
+    best_ranking = max(rankings) 
+
+    return [
+        player_id
+        for player_id, ranking in enumerate(rankings) 
+        if ranking == best_ranking 
+    ]

@@ -1,4 +1,4 @@
-"""Load JSON definitions into Python dictionaries/lists once"""
+"""Load JSON definitions into Python dictionaries/lists"""
 
 import json
 from functools import lru_cache

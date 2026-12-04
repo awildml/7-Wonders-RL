@@ -2307,38 +2307,6 @@
                 "special": ["LRC_1VP_wonders"]
             },
             "chains_to": []
-        },
-        {
-            "name": "Gamers Guild",
-            "cost": {
-                "coins": 0,
-                "resources": {
-                    "wood": 1,
-                    "stone": 1,
-                    "ore": 1,
-                    "clay": 1
-                }
-            },
-            "effects": {
-                "special": ["LR_1VP_3coins"]
-            },
-            "chains_to": []
-        },
-        {
-            "name": "Architects Guild",
-            "cost": {
-                "coins": 0,
-                "resources": {
-                    "ore": 3,
-                    "clay": 1,
-                    "cloth": 1,
-                    "papyrus": 1
-                }
-            },
-            "effects": {
-                "special": ["LR_3VP_purple"]
-            },
-            "chains_to": []
         }
     ]
 

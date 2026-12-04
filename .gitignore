@@ -1,6 +1,7 @@
 # Byte-compiled / DLL files 
 __pycache__/
 *.py[cod]
+.DS_Store
 
 # Pytest cache
 .pytest_cache/
@@ -13,4 +14,5 @@ env/
 # Local secrets 
 .env
 tests/
+runs/
 

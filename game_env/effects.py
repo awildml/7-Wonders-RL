@@ -25,7 +25,6 @@ VP_CARD_RULES = {
     "C_1VP_grey": ("self", "grey", 1),
     "C_1VP_red": ("self", "red", 1),
     "C_1VP_yellow": ("self", "yellow", 1),
-   
     "C_1VP_purple": ("self", "purple", 1),
 }
 WONDER_EFFECTS = {
@@ -43,8 +42,7 @@ DISCOUNTS = {
 
 KNOWN_SPECIAL_EFFECTS = (
     set(COIN_CARD_RULES) | set(VP_CARD_RULES) | WONDER_EFFECTS | DISCOUNTS
-    | {"C_3coin_wonder", "C_1VP_wonders", "LRC_1VP_wonders",
-       "C_7VP_wonders_complete"}
+    | {"C_3coin_wonder", "C_1VP_wonders", "LRC_1VP_wonders", "C_7VP_wonders_complete"}
 )
 
 
@@ -57,7 +55,7 @@ def get_completed_wonder_effects(player):
 
 def count_cards(state, player_IDs, colours): 
     return sum(state.players[pid]["cards_colour"][colour]
-               for pid in player_IDs for colour in colours) 
+        for pid in player_IDs for colour in colours) 
 
 def _scope(state, player_ID, scope): 
     right, left = get_RL_player_IDs(state, player_ID)

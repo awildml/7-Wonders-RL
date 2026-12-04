@@ -32,9 +32,7 @@ def get_player_resources(state, player_ID, trade_only=False):
     Returns example: resources = {"fixed": {"wood: 1, "stone": 2}, "choices": [{"wood": 1, "stone": 1}]
     """
     player = state.players[player_ID]
-    return collect_resources(player["wonder"], player["built"],
-                             player["completed_stages"], trade_only
-    )
+    return collect_resources(player["wonder"], player["built"], player["completed_stages"], trade_only)
 
 def get_RL_resources(state, player_ID): 
     right, left = get_RL_player_IDs(state, player_ID) 
@@ -168,10 +166,14 @@ def get_discard_build_actions(state, player_ID):
         return []
 
     built_names = {card["name"] for card in state.players[player_ID]["built"]}
-    return [{"type": "construct_from_discard", 
-             "card_id": card["id"], 
-             "payment": free_payment()} 
-             for card in state.discard_pile if card["name"] not in built_names]
+    return [
+            {
+            "type": "construct_from_discard", 
+            "card_id": card["id"], 
+            "payment": free_payment()
+            } 
+            for card in state.discard_pile if card["name"] not in built_names
+            ]
     
 def get_legal_actions(state, player_ID): 
 
