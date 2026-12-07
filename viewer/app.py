@@ -22,6 +22,7 @@ import base64
 import mimetypes
 
 import streamlit as st
+from replay_picker import select_replay
 
 ASSET_DIR = Path(__file__).resolve().parent / "assets"
 IMAGE_MAP_PATH = ASSET_DIR / "image_map.json"
@@ -65,7 +66,7 @@ CARD_STYLE = """
 # Add calibrated values here for each Wonder side.
 STAGE_CENTRES = {
     # Three stages
-    "Alexandria_A": [5, 55, 80],
+    "Alexandria_A": [19, 50.5, 80],
     "Alexandria_B": [19, 50.5, 80],
 
     "Babylon_A": [19, 50.5, 80],
@@ -85,7 +86,7 @@ STAGE_CENTRES = {
     "Olympia_B": [19, 50.5, 80],
 
     "Rhodos_A": [19, 50.5, 80],
-    "Rhodos_B": [50.5, 80],          # Two stages
+    "Rhodos_B": [19, 50.5],          # Two stages
 }
 
 
@@ -490,14 +491,15 @@ def render_score_table(position):
     st.dataframe(rows, hide_index=True, width="stretch")
 
 def show_replay():
+    replay_path = select_replay(REPLAY_PATH.parent) 
     with st.sidebar:
         st.header("Recorded game")
-        st.caption("File: replays/last_game.json")
+        st.caption(f"File:{replay_path.relative_to(REPLAY_PATH.parent)}")
         reload_requested = st.button("Load / reload replay", key="load_replay")
 
     if reload_requested or "replay_data" not in st.session_state:
         try:
-            replay = load_replay(REPLAY_PATH)
+            replay = load_replay(replay_path)
         except (OSError, ValueError) as error:
             st.error(f"Could not load the replay: {error}")
             st.info("Run your recording-enabled random-game script, then click Load / reload replay.")

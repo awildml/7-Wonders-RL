@@ -16,4 +16,8 @@ env/
 .env
 tests/
 runs/
+notes/
+results/
+replays/
+
 

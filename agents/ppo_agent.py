@@ -30,4 +30,47 @@ class MaskedPPOTorchRLModule(DefaultPPOTorchRLModule):
         prepared_batch[Columns.OBS] = observation 
         return prepared_batch, action_mask 
 
+    def _forward_inference(self, batch, **kwargs): 
+        prepared_batch, action_mask = self._prepare_batch(batch) 
+        outputs = super()._forward_inference(prepared_batch, **kwargs) 
+
+        logits = outputs[Columns.ACTION_DIST_INPUTS]
+        outputs[Columns.ACTION_DIST_INPUTS] = mask_action_logits(logits, action_mask) 
+
+        return outputs 
+
+    def _forward_exploration(self, batch, **kwargs):
+        prepared_batch, action_mask = self._prepare_batch(batch) 
+        outputs = super()._forward_exploration(prepared_batch, **kwargs)
+
+        logits = outputs[Columns.ACTION_DIST_INPUTS] 
+        outputs[Columns.ACTION_DIST_INPUTS] = mask_action_logits(logits, action_mask) 
+
+        return outputs 
     
+    def _forward_train(self, batch, **kwargs):
+        prepared_batch, action_mask = self._prepare_batch(batch)
+
+        # Ignored bootstrap/padding rows do not represent action decisions.
+        if Columns.LOSS_MASK in batch:
+            action_mask = action_mask.clone()
+            ignored_rows = ~batch[Columns.LOSS_MASK].bool()
+            action_mask[ignored_rows] = 1
+
+        outputs = super()._forward_train(prepared_batch, **kwargs)
+
+        outputs[Columns.ACTION_DIST_INPUTS] = mask_action_logits(
+            outputs[Columns.ACTION_DIST_INPUTS],
+            action_mask,
+        )
+
+        return outputs
+
+    def compute_values(self, batch, embeddings = None):
+        if isinstance(batch[Columns.OBS], dict): 
+            prepared_batch, _ = self._prepare_batch(batch) 
+        else:
+            prepared_batch = batch 
+
+        return super().compute_values(prepared_batch, embeddings=embeddings) 
+        

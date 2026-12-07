@@ -2,7 +2,6 @@ import numpy as np
 from gymnasium import spaces 
 
 from pettingzoo import AECEnv
-from pettingzoo.utils import AgentSelector, wrappers 
 from game_env.game import (
     create_game, 
     submit_action,
