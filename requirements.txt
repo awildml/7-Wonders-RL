@@ -1,0 +1,17 @@
+# Game environment and numerical features
+numpy
+gymnasium
+pettingzoo
+
+# PPO training and saved policies
+ray[rllib]
+torch
+pyarrow
+pydantic
+
+# Replay viewer
+streamlit
+pandas
+
+# Development
+pytest
