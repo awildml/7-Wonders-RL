@@ -23,6 +23,7 @@ import mimetypes
 
 import streamlit as st
 from replay_picker import select_replay
+from configs.ppo_config import EXPERIMENT, get_output_roots
 
 ASSET_DIR = Path(__file__).resolve().parent / "assets"
 IMAGE_MAP_PATH = ASSET_DIR / "image_map.json"
@@ -33,8 +34,12 @@ if IMAGE_MAP_PATH.is_file():
 else: 
     IMAGE_MAP = {} 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+OUTPUT_ROOTS = get_output_roots(EXPERIMENT, PROJECT_ROOT)
+REPLAY_PATH = OUTPUT_ROOTS["replays_root"] / "last_game.json"
+
 DEFAULT_WONDERS = (("Alexandria", "A"), ("Ephesos", "A"), ("Gizah", "A"))
-REPLAY_PATH = Path(__file__).resolve().parents[1] / "replays" / "last_game.json"
 CARD_COLOURS = {
     "brown": "#8b5e3c", "grey": "#64748b", "yellow": "#c18b10",
     "blue": "#2672bd", "green": "#27835b", "red": "#bb4545", "purple": "#8253b3",

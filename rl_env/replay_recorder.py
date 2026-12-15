@@ -184,6 +184,10 @@ class GameReplayWrapper(BaseWrapper):
         return result
 
     def _save_completed_game(self):
+        winner_count = sum(
+            bool(self.env.infos[agent]["winner"])
+            for agent in self.env.possible_agents
+        )
         game_number = self._completed_games + 1
         replay_path = self.replay_dir / f"game_{game_number:04d}.json"
         rows = []
@@ -202,7 +206,7 @@ class GameReplayWrapper(BaseWrapper):
                 "policy_id": self.policy_ids.get(agent, agent),
                 "wonder_name": player["wonder"]["name"],
                 "winner": bool(info["winner"]),
-                "win_credit": float(self.env.rewards[agent]),
+                "win_credit": 1.0 / winner_count if info["winner"] else 0.0,
                 "total_score": info["final_score"],
                 "military_vp": breakdown.get("red", 0),
                 "coins_vp": breakdown.get("coin", 0),

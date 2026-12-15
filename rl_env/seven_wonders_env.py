@@ -26,6 +26,9 @@ from .observation_encoding import(
     build_card_index, 
     build_wonder_index, 
     encode_observation,
+    MAX_HAND_CARDS,
+    HAND_DETAIL_SIZE,
+    WONDER_DETAIL_SIZE,
 ) 
 
 from .action_encoding import(
@@ -35,14 +38,28 @@ from .action_encoding import(
     get_max_trade_cost,
 )
 
+from .rewards import (
+    SUPPORTED_REWARD_MODES,
+    calculate_terminal_reward,
+)
+
 class SevenWondersAECEnv(AECEnv): 
     metadata = {
         "name": "seven_wonders_v0", 
         "render_modes": [],
     }
 
-    def __init__(self, num_players=3, wonder_selection=None): 
+    def __init__(self, num_players=3, wonder_selection=None, *, reward=None): 
         super().__init__()
+
+        self.reward_config = (
+            {"mode": "win"} if reward is None else dict(reward)
+        )
+
+        if self.reward_config.get("mode") not in SUPPORTED_REWARD_MODES:
+            raise ValueError(
+                f"Unsupported reward configuration: {self.reward_config}"
+            )
         if type(num_players) is not int or not 3 <= num_players <= 7:
             raise ValueError("num_players must be an integer from 3 to 7")
 
@@ -67,15 +84,25 @@ class SevenWondersAECEnv(AECEnv):
 
         card_count = len(self.card_index)
         wonder_count = len(self.wonder_index) 
-
+        
         self.feature_size = (
             5
             + (6 + len(COLOURS)) * self.num_players
-            + 7 * card_count
-            + self.num_players * card_count 
-            + self.num_players * wonder_count 
-            + 1 
-            + card_count 
+
+            # Hand identities and printed costs / chain flags.
+            + MAX_HAND_CARDS * card_count
+            + MAX_HAND_CARDS * HAND_DETAIL_SIZE
+
+            # Public constructed cards.
+            + self.num_players * card_count
+
+            # Public Wonder identities and details.
+            + self.num_players * wonder_count
+            + self.num_players * WONDER_DETAIL_SIZE
+
+            # Discard count and visible discard options.
+            + 1
+            + card_count
         )
 
         max_trade_cost = get_max_trade_cost(load_cards(), load_wonders()) 
@@ -198,24 +225,40 @@ class SevenWondersAECEnv(AECEnv):
 
         return legal_lookup[action_id] 
 
-    def _assign_terminal_rewards(self): 
+    def _assign_terminal_rewards(self):
+        winners = get_winners(self.game_state)
+        shared_credit = 1.0 / len(winners)
 
-        # TODO: training goal currently is purely winning, could try score maximisation 
-        winners = get_winners(self.game_state) 
-        win_credit = 1.0 / len(winners) 
+        score_results = {
+            player_id: score(self.game_state, player_id)
+            for player_id in range(self.num_players)
+        }
 
-        for agent in self.agents: 
-            player_id = self.agent_name_mapping[agent] 
-            is_winner = player_id in winners 
+        for agent in self.agents:
+            player_id = self.agent_name_mapping[agent]
+            is_winner = player_id in winners
+            win_credit = shared_credit if is_winner else 0.0
 
-            self.rewards[agent] = (win_credit if is_winner else 0.0) 
+            breakdown, total = score_results[player_id]
 
-            breakdown, total = score(self.game_state, player_id) 
+            opponent_scores = [
+                result[1]
+                for other_id, result in score_results.items()
+                if other_id != player_id
+            ]
 
-            self.infos[agent].update({ 
-                "final_score": total, 
-                "score_breakdown": breakdown, 
-                "winner": is_winner, 
+            self.rewards[agent] = calculate_terminal_reward(
+                self.reward_config,
+                final_score=total,
+                win_credit=win_credit,
+                opponent_scores=opponent_scores,
+            )
+
+            self.infos[agent].update({
+                "final_score": total,
+                "score_breakdown": breakdown,
+                "winner": is_winner,
+                "win_credit": win_credit,
             })
 
     def _select_next_agent(self): 
