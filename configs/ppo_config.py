@@ -4,10 +4,15 @@ from dataclasses import asdict
 from functools import partial
 from pathlib import Path
 
+INITIAL_POLICY = (
+    "runs/v2_1_random/ppo_seed42_20261215T151119443592Z/"
+    "policies/iteration_000500"
+)
 
 EXPERIMENT = {
-    "name": "random_win_on_ppo_win_500",
+    "name": "v2_1_random_trained",
     "seed": 42,
+
     "game": {
         "players": [
             {"policy": "learner", "wonder": None},
@@ -15,28 +20,34 @@ EXPERIMENT = {
             {"policy": "frozen_opponent", "wonder": None},
         ],
     },
+
     "policies": {
-        "learner": {"type": "ppo", "trainable": True},
+        "learner": {
+            "type": "ppo",
+            "trainable": True,
+            "checkpoint": INITIAL_POLICY
+        },
         "frozen_opponent": {
             "type": "ppo",
-            "trainable": False, 
-            "checkpoint": (
-                "runs/random_win/"
-                "ppo_seed42_20261207T160025638406Z/policies/iteration_000100"
-            )
+            "trainable": False,
+            "checkpoint": INITIAL_POLICY
         },
-        "random": {"type": "random", "trainable": False},
     },
+
     "reward": {
-        "mode": "win",
+        "mode": "win_margin",
         "win_weight": 1.0,
         "margin_weight": 0.05,
         "margin_scale": 20.0,
+        "penalty_weight": 0.05,
+        "penalty_scale": 20.0,
     },
+
     "model": {
         "fcnet_hiddens": [64, 64],
         "fcnet_activation": "relu",
     },
+
     "ppo": {
         "lr": 3e-4,
         "train_batch_size_per_learner": 1024,
@@ -44,11 +55,13 @@ EXPERIMENT = {
         "num_epochs": 4,
         "gamma": 1.0,
     },
+
     "training": {
         "iterations": 500,
         "num_gpus_per_learner": 1,
         "checkpoint_every": 50,
     },
+
     "evaluation": {
         "focus_agent": "player_0",
         "every": 50,
@@ -56,16 +69,13 @@ EXPERIMENT = {
         "seed_start": 10000,
         "record_games": 5,
     },
+
     "output": {
-        # Relative paths start at the project root. Absolute paths also work.
         "runs_root": "runs",
         "results_root": "results",
         "replays_root": "replays",
     },
 }
-EXPERIMENT["policies"]["learner"]["checkpoint"] = (
-    EXPERIMENT["policies"]["frozen_opponent"]["checkpoint"]
-)
 
 def get_output_roots(settings, project_root=None):
     """Resolve output folders without creating them or importing Ray/PyTorch."""

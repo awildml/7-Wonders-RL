@@ -89,18 +89,18 @@ class SevenWondersAECEnv(AECEnv):
             5
             + (6 + len(COLOURS)) * self.num_players
 
-            # Hand identities and printed costs / chain flags.
+            # Hand identities and cost/chain details.
             + MAX_HAND_CARDS * card_count
             + MAX_HAND_CARDS * HAND_DETAIL_SIZE
 
-            # Public constructed cards.
+            # Constructed cards.
             + self.num_players * card_count
 
-            # Public Wonder identities and details.
+            # Wonder identities and production/stage costs.
             + self.num_players * wonder_count
             + self.num_players * WONDER_DETAIL_SIZE
 
-            # Discard count and visible discard options.
+            # Discard information.
             + 1
             + card_count
         )
